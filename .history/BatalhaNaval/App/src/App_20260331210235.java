@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class App {
+    public static void main(String[] args) throws Exception {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Batalha naval com apenas barcos pequenos!!!!!!");
+        int barcos1 [][] = new int[10][10];
+        int barcos2 [][] = new int[10][10];
+        int life1 = 3, life2 = 3, acerto1 = 0, acerto2 = 0;
+        int x, y;
+        //jogador 1
+        for(int cont = 0; cont < 3; cont++){
+            System.out.println("Selecione a posição x do barco: ");
+            x = sc.nextInt();
+            System.out.println("Selecione a posição y do barco: ");
+            y = sc.nextInt();
+
+            barcos1[x][y] = 1;
+        }
+
+
+        //jogador 2
+        for(int cont = 0; cont < 3; cont++){
+            System.out.println("Selecione a posição x do barco: ");
+            x = sc.nextInt();
+            System.out.println("Selecione a posição y do barco: ");
+            y = sc.nextInt();
+
+            barcos2[x][y] = 1;
+        }
+
+        //In game
+        while ((life1 > 0 || life2 > 0)|| acerto1 == 3 || acerto2 == 3) {
+            System.out.println("Em que posição x você quer atacar? ");
+            x = sc.nextInt();
+            System.out.println("Em que posição y você quer atacar? ");
+            y = sc.nextInt();
+
+            if(barcos){
+
+            }
+        }
+    }
+}

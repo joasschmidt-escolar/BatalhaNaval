@@ -6,10 +6,11 @@ public class App {
         System.out.println("Batalha naval com apenas barcos pequenos!!!!!!");
         int barcos1 [][] = new int[10][10];
         int barcos2 [][] = new int[10][10];
-        int life1 = 3, life2 = 3, acerto1 = 0, acerto2 = 0;
+        int acerto1 = 0, acerto2 = 0;
         int x, y;
         //jogador 1
         for(int cont = 0; cont < 3; cont++){
+            System.out.println("Player 1: ");
             System.out.println("Selecione a posição x do barco: ");
             x = sc.nextInt();
             System.out.println("Selecione a posição y do barco: ");
@@ -21,6 +22,7 @@ public class App {
 
         //jogador 2
         for(int cont = 0; cont < 3; cont++){
+            System.out.println("Player 2: ");
             System.out.println("Selecione a posição x do barco: ");
             x = sc.nextInt();
             System.out.println("Selecione a posição y do barco: ");
@@ -30,11 +32,46 @@ public class App {
         }
 
         //In game
-        while ((life1 > 0 || life2 > 0)|| acerto1 == 3 || acerto2 == 3) {
-            System.out.println("Em que posição x você quer atacar? ");
-            x = sc.nextInt();
-            System.out.println("Em que posição y você quer atacar? ");
-            y = sc.nextInt();
+        boolean continua = true;
+        while (continua) {
+
+            System.out.println("Player 1: Barcos destruidos = " + acerto1);
+            System.out.println("Player 2: Barcos destruidos = " + acerto2);
+
+            for(int cont = 0; cont < 1; cont++){
+                System.out.println("Vez do player 1");
+                System.out.println("Em que posição x você quer atacar? ");
+                x = sc.nextInt();
+                System.out.println("Em que posição y você quer atacar? ");
+                y = sc.nextInt();
+
+                if(barcos2[x][y] == 1){
+                    acerto1++;
+                    barcos2[x][y] = 0;
+                } 
+            }
+
+            for(int cont = 0; cont < 1; cont++){
+                System.out.println("Vez do player 2");
+                System.out.println("Em que posição x você quer atacar? ");
+                x = sc.nextInt();
+                System.out.println("Em que posição y você quer atacar? ");
+                y = sc.nextInt();
+
+                if(barcos1[x][y] == 1){
+                    acerto2++;
+                    barcos1[x][y] = 0;
+                }
+            }
+
+            if(acerto1 == 3){
+                continua = false;
+                System.out.println("Player 1 ganhou!!!");
+            } else if(acerto2 == 3){
+                continua = false;
+                System.out.println("Player 2 ganhou!!!");
+            }
+
         }
     }
 }
